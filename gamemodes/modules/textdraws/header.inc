@@ -1,0 +1,1 @@
+#include "./modules/textdraws/playertextdraws.pwn"

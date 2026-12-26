@@ -1,0 +1,30 @@
+// New Player Experience.
+
+enum NPX {
+    NPX_NONE = -1,
+    NPX_SPAWN_CAR,
+    NPX_NEWBIE_CHAT, 
+    NPX_TEXT_INTRO,
+    NPX_LICENSE,
+    NPX_STORE_PHONE,
+    NPX_BANK,
+    NPX_HOSPITAL,
+    NPX_LSFMD,
+    NPX_LSPD,
+    NPX_GANGS,
+    NPX_POINTS,
+    NPX_TURFS,
+    NPX_FIRST_AD,
+    NPX_GLOBAL_CHAT,
+    NPX_FORUMS,
+    NPX_DISCORD,
+    NPX_PM,
+    NPX_WEAPONLIC,
+    NPX_2PAYCHECK,
+    NPX_BUYGUN,
+    NPX_TOOL_SHOP,
+    NPX_LOCKPICK,
+    NPX_HOTWIRE_CAR
+};
+
+new NPX:NPXState[MAX_PLAYERS];

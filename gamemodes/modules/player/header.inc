@@ -1,0 +1,7 @@
+#include "./modules/player/newskins.pwn"
+#include "./modules/player/register.pwn"
+#include "./modules/player/account.pwn"
+#include "./modules/player/phonesystem.pwn"
+#include "./modules/player/commands.pwn"
+#include "./modules/player/usd_shop.pwn"
+#include "./modules/player/craftgun.pwn"

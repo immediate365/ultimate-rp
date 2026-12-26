@@ -1,0 +1,1 @@
+start powershell.exe -NoExit -Command "./../pawno/pawncc.exe urp.pwn"
