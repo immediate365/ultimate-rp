@@ -6475,7 +6475,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	if(type == 1)
 	{
-		new rand = random(sizeof(paintballFSpawns));
+		new rand = trueRandom(sizeof(paintballFSpawns));
 		SetPlayerPos(playerid, paintballFSpawns[rand][0], paintballFSpawns[rand][1], paintballFSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballFSpawns[rand][3]);
 		SetPlayerInterior(playerid, 18);
@@ -6529,7 +6529,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	else if(type == 3)
 	{
-	    new rand = random(sizeof(paintballDSpawns));
+	    new rand = trueRandom(sizeof(paintballDSpawns));
 		SetPlayerPos(playerid, paintballDSpawns[rand][0], paintballDSpawns[rand][1], paintballDSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballDSpawns[rand][3]);
 		SetPlayerInterior(playerid, 0);
@@ -6550,7 +6550,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	else if(type == 4)
 	{
-		new rand = random(sizeof(paintballSSpawns));
+		new rand = trueRandom(sizeof(paintballSSpawns));
 		SetPlayerPos(playerid, paintballSSpawns[rand][0], paintballSSpawns[rand][1], paintballSSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballSSpawns[rand][3]);
 		SetPlayerInterior(playerid, 0);
@@ -6571,7 +6571,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	else if(type == 5)
 	{
-		new rand = random(sizeof(paintballNSpawns));
+		new rand = trueRandom(sizeof(paintballNSpawns));
 		SetPlayerPos(playerid, paintballNSpawns[rand][0], paintballNSpawns[rand][1], paintballNSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballNSpawns[rand][3]);
 		SetPlayerInterior(playerid, 0);
@@ -6595,7 +6595,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	else if(type == 6)
 	{
-		new rand = random(sizeof(paintballFSpawns));
+		new rand = trueRandom(sizeof(paintballFSpawns));
 		SetPlayerPos(playerid, paintballFSpawns[rand][0], paintballFSpawns[rand][1], paintballFSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballFSpawns[rand][3]);
 		SetPlayerInterior(playerid, 18);
@@ -6702,7 +6702,7 @@ SetPlayerInEvent(playerid)
 
 SetPlayerInHospital(playerid, time = 15, type = -1)
 {
-    PlayerInfo[playerid][pHospitalType] = (type == -1) ? (random(2) + 1) : (type);
+    PlayerInfo[playerid][pHospitalType] = (type == -1) ? (trueRandom(2) + 1) : (type);
     PlayerInfo[playerid][pHospitalTime] = time;
     PlayerInfo[playerid][pHospital] = 1;
 
@@ -6726,7 +6726,7 @@ SetPlayerInJail(playerid)
 
 	if(PlayerInfo[playerid][pJailType] == 1) // OOC jail
 	{
-	    switch(random(4))
+	    switch(trueRandom(4))
         {
             case 0:
 			{
@@ -6753,7 +6753,7 @@ SetPlayerInJail(playerid)
 	}
 	else if(PlayerInfo[playerid][pJailType] == 2) // OOC prison
 	{
-	    new index = random(sizeof(federalCellSpawns));
+	    new index = trueRandom(sizeof(federalCellSpawns));
 
 		SetFreezePos(playerid, federalCellSpawns[index][0], federalCellSpawns[index][1], federalCellSpawns[index][2]);
 		SetPlayerFacingAngle(playerid, federalCellSpawns[index][3]);
@@ -6763,7 +6763,7 @@ SetPlayerInJail(playerid)
 	}
 	else if(PlayerInfo[playerid][pJailType] == 3) // IC prison
 	{
-	    new index = random(sizeof(cellSpawns));
+	    new index = trueRandom(sizeof(cellSpawns));
 
 		SetFreezePos(playerid, cellSpawns[index][0], cellSpawns[index][1], cellSpawns[index][2]);
 		SetPlayerFacingAngle(playerid, cellSpawns[index][3]);
@@ -6773,7 +6773,7 @@ SetPlayerInJail(playerid)
 	}
 	else if(PlayerInfo[playerid][pJailType] == 4) // Federal IC prison
 	{
-	    new index = random(sizeof(federalCellSpawns));
+	    new index = trueRandom(sizeof(federalCellSpawns));
 
 		SetFreezePos(playerid, federalCellSpawns[index][0], federalCellSpawns[index][1], federalCellSpawns[index][2]);
 		SetPlayerFacingAngle(playerid, federalCellSpawns[index][3]);
@@ -6783,7 +6783,7 @@ SetPlayerInJail(playerid)
 	}
 	else if(PlayerInfo[playerid][pJailType] == 5) // Sheriff prison
 	{
- 		new index = random(sizeof(sheriffCellSpawns));
+ 		new index = trueRandom(sizeof(sheriffCellSpawns));
 
 		SetFreezePos(playerid, sheriffCellSpawns[index][0], sheriffCellSpawns[index][1], sheriffCellSpawns[index][2]);
 		SetPlayerFacingAngle(playerid, sheriffCellSpawns[index][3]);
@@ -9734,7 +9734,7 @@ GetRandomHouse(playerid, Float: upper = 1200.0) // For pizzaboy job / revised fo
 	    return -1;
 	}
 
-	return houseIDs[random(index)];
+	return houseIDs[trueRandom(index)];
 }
 
 GetNearbyHouseEx(playerid)
@@ -11281,7 +11281,7 @@ public InjuredTimer()
 forward RandomFire(check);
 public RandomFire(check)
 {
-	new count, index, announced, rand = random(10);
+	new count, index, announced, rand = trueRandom(10);
 
 	if(!IsFireActive())
 	{
@@ -11410,7 +11410,7 @@ public ShowRandomCamera(playerid)
     if(PlayerInfo[playerid][pLogged] == 0)
     {
     	SetTimerEx("ShowRandomCamera", 25000, false, "i", playerid);
-        switch(random(10))
+        switch(trueRandom(10))
         {
             case 0:
             {
@@ -12106,7 +12106,7 @@ public OnPlayerAttemptBuyVehicle(playerid, index)
 
             if(IsPlayerInRangeOfPoint(playerid, 3.0, 542.0433, -1293.5909, 17.2422))
 			{
-				switch(random(3))
+				switch(trueRandom(3))
 	    	    {
 	        	    case 0: x = 562.3970, y = -1283.8485, z = 17.0007, angle = 0.0000;
 	            	case 1: x = 557.8670, y = -1283.9822, z = 17.0007, angle = 0.0000;
@@ -12115,7 +12115,7 @@ public OnPlayerAttemptBuyVehicle(playerid, index)
 			}
 			else if(IsPlayerInRangeOfPoint(playerid, 3.0, 222.1424,-1892.4954,1.2642))
 			{
-				switch(random(3))
+				switch(trueRandom(3))
 				{
 					case 0: x = 229.896, y = -1910.615, z = -0.537, angle = 181.646987;
 					case 1: x = 229.896, y = -1910.615, z = -0.537, angle = 181.646987;
@@ -12124,7 +12124,7 @@ public OnPlayerAttemptBuyVehicle(playerid, index)
 			}
 			else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1892.6315, -2328.6721, 13.5469))
 			{
-			    switch(random(3))
+			    switch(trueRandom(3))
 	    	    {
 	        	    case 0: x = 1806.3048, y = -2424.4480, z = 15.0087, angle = 180.0000;
 	            	case 1: x = 1847.3726, y = -2428.7100, z = 15.0087, angle = 180.0000;
@@ -16408,7 +16408,7 @@ public OnGameModeInit()
 
 
 
-	switch(random(4))
+	switch(trueRandom(4))
 	{
 	    case 0: gWeather = 13;
 	    case 1: gWeather = 10;
@@ -18490,10 +18490,10 @@ public OnPlayerEnterCheckpoint(playerid)
 	        new cost, string[20];
 
 	        if(PlayerInfo[playerid][pMiningRock] == 1) {
-	            cost = 50 + random(125);
+	            cost = 50 + trueRandom(125);
 			} 
 			else if(PlayerInfo[playerid][pMiningRock] == 2) {
-			    cost = 85 + random(125);
+			    cost = 85 + trueRandom(125);
 			} 
 			else if(PlayerInfo[playerid][pMiningRock] == 3) 
 			{
@@ -18555,12 +18555,12 @@ public OnPlayerEnterCheckpoint(playerid)
 				{
 				    case 251..380:
 				    {
-				        cost = 100 + random(200);
+				        cost = 100 + trueRandom(200);
 				        SendClientMessage(playerid, COLOR_WHITE, "Looks like a ruby, awesome. I'll be sending this Mining Enterprises immediately.");
 				    }
 				    case 389..391:
 				    {
-			        	cost = 1250 + random(300);
+			        	cost = 1250 + trueRandom(300);
 			        	AwardAchievement(playerid, "Diamond!");
 						SendClientMessage(playerid, COLOR_WHITE, "BINGO!, It's a freakin' diamond, we're going to be damn rich!");
 						//SendClientMessage(playerid, COLOR_WHITE, "Boss: You know what? since you found it, you should get to keep it.");
@@ -18570,12 +18570,12 @@ public OnPlayerEnterCheckpoint(playerid)
 					}
 				    case 392..552:
 				    {
-				        cost = 850 + random(600);
+				        cost = 850 + trueRandom(600);
 				        SendClientMessage(playerid, COLOR_WHITE, "Looks like you've found a sapphire, damn good job. Let's go for that diamond!");
 				    }
 				    default:
 				    {
-				        cost = 175 + random(250);
+				        cost = 175 + trueRandom(250);
                         SendClientMessageEx(playerid, COLOR_WHITE, "Bam, a great stone indeed, the fact you can find stuff in this dump makes me wonder whether theres a diamond hidden in there somewhere.");
 					}
 				}*/
@@ -22658,7 +22658,7 @@ GetUniquePlate(vehicleid) {
 
 	for(new i = 0; i < 10; i++){
 
-		format(string,sizeof(string),"%i-%c%c%c %i%i%i",random(10),(65+random(26)),(65+random(26)),(65+random(26)),random(10),random(10),random(10));
+		format(string,sizeof(string),"%i-%c%c%c %i%i%i",trueRandom(10),(65+trueRandom(26)),(65+trueRandom(26)),(65+trueRandom(26)),trueRandom(10),trueRandom(10),trueRandom(10));
 		printf("string begin of loop = %s",string);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT plate FROM vehicles WHERE plate = '%e'", string);
@@ -22667,7 +22667,7 @@ GetUniquePlate(vehicleid) {
 		if(rows > 0)
 		{
 			printf("string already exists = %s",string);
-			format(string,sizeof(string),"%i-%c%c%c %i%i%i",random(10),(65+random(26)),(65+random(26)),(65+random(26)),random(10),random(10),random(10));
+			format(string,sizeof(string),"%i-%c%c%c %i%i%i",trueRandom(10),(65+trueRandom(26)),(65+trueRandom(26)),(65+trueRandom(26)),trueRandom(10),trueRandom(10),trueRandom(10));
 		} else {
 			format(VehicleInfo[vehicleid][vPlate],32, "%s", string);
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET plate = '%e' WHERE id = %i", VehicleInfo[vehicleid][vPlate], VehicleInfo[vehicleid][vID]);
@@ -23977,7 +23977,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 								SendClientMessageEx(playerid, COLOR_YELLOW3, "Trader Perk: Your level %i/3 trader perk reduced the price of this item to $%i.", PlayerInfo[playerid][pTraderUpgrade], price);
 	                        }
 
-	                        PlayerInfo[playerid][pPhone] = random(799999) + 199999;
+	                        PlayerInfo[playerid][pPhone] = trueRandom(799999) + 199999;
 	                        GivePlayerCash(playerid, -price);
 
 							BusinessInfo[businessid][bCash] += price / 2;
@@ -26306,7 +26306,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 		            if(IsPlayerInRangeOfPoint(playerid, 3.0, 542.0433, -1293.5909, 17.2422))
 					{
-						switch(random(3))
+						switch(trueRandom(3))
 			    	    {
 			        	    case 0: x = 562.3970, y = -1283.8485, z = 17.0007, angle = 0.0000;
 			            	case 1: x = 557.8670, y = -1283.9822, z = 17.0007, angle = 0.0000;
@@ -26315,7 +26315,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					else if(IsPlayerInRangeOfPoint(playerid, 3.0, 222.1424,-1892.4954,1.2642))
 					{
-					    switch(random(3))
+					    switch(trueRandom(3))
 			    	    {
 							case 0: x = 229.896, y = -1910.615, z = -0.537, angle = 181.646987;
 							case 1: x = 229.896, y = -1910.615, z = -0.537, angle = 181.646987;
@@ -26324,7 +26324,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1892.6315, -2328.6721, 13.5469))
 					{
-					    switch(random(3))
+					    switch(trueRandom(3))
 			    	    {
 			        	    case 0: x = 1806.3048, y = -2424.4480, z = 15.0087, angle = 180.0000;
 			            	case 1: x = 1847.3726, y = -2428.7100, z = 15.0087, angle = 180.0000;

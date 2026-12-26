@@ -1,0 +1,7 @@
+{
+    "require": {
+        "phpfastcache/phpfastcache": "^7.1",
+        "restcord/restcord": "^0.4.0",
+        "predis/predis": "^1.1"
+    }
+}
